@@ -27,7 +27,7 @@ fi
 
 cd "$INFRA_DIR"
 
-echo "[INFO] Starting Django Template infra (postgres redis rabbitmq mailpit minio)..."
+echo "[INFO] Starting Ticket Sales Event Booking System infra (postgres redis rabbitmq mailpit minio)..."
 make up
 
 echo "[INFO] Waiting for containers to become healthy..."

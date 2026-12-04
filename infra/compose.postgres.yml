@@ -1,14 +1,14 @@
 services:
   postgres:
     image: postgres:${POSTGRES_IMAGE_TAG:-18}
-    container_name: django_template_postgres
+    container_name: ticket_sales_event_booking_system_backend_postgres
     restart: unless-stopped
     env_file:
       - .env
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - django_template_postgres_data:/var/lib/postgresql
+      - ticket_sales_event_booking_system_backend_postgres_data:/var/lib/postgresql
     command:
       - "postgres"
       - "-c"
@@ -37,11 +37,11 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - django_template
+      - ticket_sales_event_booking_system_backend
 
 volumes:
-  django_template_postgres_data:
-    name: django_template_postgres_data
+  ticket_sales_event_booking_system_backend_postgres_data:
+    name: ticket_sales_event_booking_system_backend_postgres_data
 
 networks:
-  django_template:
+  ticket_sales_event_booking_system_backend:

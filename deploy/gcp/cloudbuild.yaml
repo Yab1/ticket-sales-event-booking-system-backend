@@ -2,12 +2,12 @@
 # From repo root:
 #   gcloud builds submit --project=example-project --config=deploy/gcp/cloudbuild.yaml .
 #
-# Image: me-central1-docker.pkg.dev/$PROJECT_ID/apps/django-template:<build-id>
+# Image: me-central1-docker.pkg.dev/$PROJECT_ID/apps/ticket-sales-event-booking-system-backend:<build-id>
 
 substitutions:
   _REGION: me-central1
   _REPO: apps
-  _IMAGE: django-template
+  _IMAGE: ticket-sales-event-booking-system-backend
 
 timeout: 1200s
 

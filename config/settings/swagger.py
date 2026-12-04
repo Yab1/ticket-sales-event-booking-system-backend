@@ -102,7 +102,7 @@ _swagger_external_docs_url = env.str("DJANGO_SWAGGER_EXTERNAL_DOCS_URL", default
 _swagger_external_docs_desc = env.str("DJANGO_SWAGGER_EXTERNAL_DOCS_DESC", default="").strip()
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": env.str("DJANGO_SWAGGER_TITLE", default="Django Template API"),
+    "TITLE": env.str("DJANGO_SWAGGER_TITLE", default="Ticket Sales Event Booking System API"),
     "DESCRIPTION": env.str("DJANGO_SWAGGER_DESCRIPTION", default="REST API."),
     "VERSION": env.str("DJANGO_SWAGGER_VERSION", default=APP_VERSION),
     "CONTACT": {

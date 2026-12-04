@@ -198,7 +198,7 @@ def _flags() -> SystemHealthFlags:
     return SystemHealthFlags(
         debug=bool(settings.DEBUG),
         environment=str(getattr(settings, "ENVIRONMENT", "development")),
-        app_name=str(getattr(settings, "APP_NAME", "django-template")),
+        app_name=str(getattr(settings, "APP_NAME", "ticket-sales-event-booking-system-backend")),
         auth_required=bool(getattr(settings, "AUTH_REQUIRED", True)),
         permissions=bool(getattr(settings, "PERMISSIONS_ENABLED", True)),
         rate_limit=bool(getattr(settings, "RATE_LIMIT_ENABLED", False)),

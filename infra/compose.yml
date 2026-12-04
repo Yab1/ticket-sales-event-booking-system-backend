@@ -1,5 +1,5 @@
-name: django_template
+name: ticket_sales_event_booking_system_backend
 
 networks:
-  django_template:
-    name: django_template
+  ticket_sales_event_booking_system_backend:
+    name: ticket_sales_event_booking_system_backend

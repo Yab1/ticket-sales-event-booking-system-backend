@@ -101,7 +101,7 @@ DATABASES = {
         "OPTIONS": {
             "connect_timeout": env.int("DJANGO_DB_CONNECT_TIMEOUT", default=10),
             "sslmode": env.str("DJANGO_DB_SSLMODE", default="disable"),
-            "application_name": env.str("DJANGO_APP_NAME", default="django-template"),
+            "application_name": env.str("DJANGO_APP_NAME", default="ticket-sales-event-booking-system-backend"),
         },
     },
 }

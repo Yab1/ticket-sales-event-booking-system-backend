@@ -1,7 +1,7 @@
 [project]
-name = "django-template"
+name = "ticket-sales-event-booking-system-backend"
 version = "0.1.0"
-description = "Django application template (DRF, JWT, Celery)"
+description = "Ticket sales event booking system API (DRF, JWT, Celery)"
 requires-python = ">=3.12"
 dependencies = [
     "Django==5.2.13",

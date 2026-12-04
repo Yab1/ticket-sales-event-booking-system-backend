@@ -1086,7 +1086,7 @@ wheels = [
 ]
 
 [[package]]
-name = "django-template"
+name = "ticket-sales-event-booking-system-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

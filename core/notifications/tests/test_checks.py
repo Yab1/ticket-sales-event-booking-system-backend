@@ -56,7 +56,7 @@ def test_warns_when_everything_is_off(settings):
 def test_warns_on_localhost_email_defaults(settings):
     _production(settings)
     settings.EMAIL_HOST = "localhost"
-    settings.DEFAULT_FROM_EMAIL = "django-template <noreply@localhost>"
+    settings.DEFAULT_FROM_EMAIL = "ticket-sales-event-booking-system-backend <noreply@localhost>"
 
     messages = check_notification_switches()
 

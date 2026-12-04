@@ -1,7 +1,7 @@
 services:
   mailpit:
     image: axllent/mailpit:${MAILPIT_IMAGE_TAG:-latest}
-    container_name: django_template_mailpit
+    container_name: ticket_sales_event_booking_system_backend_mailpit
     restart: unless-stopped
     env_file:
       - .env
@@ -11,11 +11,11 @@ services:
     volumes:
       - mailpit_data:/data
     networks:
-      - django_template
+      - ticket_sales_event_booking_system_backend
 
 volumes:
   mailpit_data:
-    name: django_template_mailpit_data
+    name: ticket_sales_event_booking_system_backend_mailpit_data
 
 networks:
-  django_template:
+  ticket_sales_event_booking_system_backend:

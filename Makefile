@@ -2,7 +2,7 @@
 # Project Setup
 # ==============================================================================
 
-PROJECT_NAME := django_template
+PROJECT_NAME := ticket_sales_event_booking_system_backend
 PYTHON       := uv run python
 _APP_PORT_FROM_ENV := $(shell sed -n 's/^DJANGO_APP_PORT=//p' .env 2>/dev/null | tr -d '"[:space:]' | head -n1)
 DJANGO_APP_PORT ?= $(if $(_APP_PORT_FROM_ENV),$(_APP_PORT_FROM_ENV),8000)

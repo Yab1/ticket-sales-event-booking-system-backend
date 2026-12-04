@@ -21,12 +21,12 @@ API and worker **never** migrate. Seed **never** runs on API boot.
 
 | Thing | Name |
 |-------|------|
-| Compose project | `django_template` |
-| Image | `django_template:latest` |
-| API slots | `django_template_api_blue`, `django_template_api_green` |
-| Celery | `django_template_worker`, `django_template_beat` |
-| Proxy | `django_template_api_proxy` |
-| Networks | `django_template` (infra) |
+| Compose project | `ticket_sales_event_booking_system_backend` |
+| Image | `ticket_sales_event_booking_system_backend:latest` |
+| API slots | `ticket_sales_event_booking_system_backend_api_blue`, `ticket_sales_event_booking_system_backend_api_green` |
+| Celery | `ticket_sales_event_booking_system_backend_worker`, `ticket_sales_event_booking_system_backend_beat` |
+| Proxy | `ticket_sales_event_booking_system_backend_api_proxy` |
+| Networks | `ticket_sales_event_booking_system_backend` (infra) |
 
 ## Host flow
 

@@ -58,7 +58,7 @@ start() {
     cd "$PROJECT_DIR"
     prepare_compose_env
     log_info "Building images..."
-    docker_compose -f "$COMPOSE_FILE" build --parallel django_template_api_blue
+    docker_compose -f "$COMPOSE_FILE" build --parallel ticket_sales_event_booking_system_backend_api_blue
     log_info "Starting services..."
     docker_compose -f "$COMPOSE_FILE" up -d
     docker_compose -f "$COMPOSE_FILE" ps

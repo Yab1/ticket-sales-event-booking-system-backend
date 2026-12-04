@@ -12,7 +12,7 @@ compose_env_args=()
 [[ -f "$APP_ENV_FILE" ]] && compose_env_args+=(--env-file "$APP_ENV_FILE")
 
 export DOCKER_BUILD_CONTEXT="$PROJECT_DIR"
-export IMAGE_NAME="${IMAGE_NAME:-django_template:latest}"
+export IMAGE_NAME="${IMAGE_NAME:-ticket_sales_event_booking_system_backend:latest}"
 
 if [[ ! -f "$PROJECT_DIR/.secrets.yml" ]]; then
     echo "[ERROR] .secrets.yml not found at $PROJECT_DIR/.secrets.yml" >&2
@@ -20,6 +20,6 @@ if [[ ! -f "$PROJECT_DIR/.secrets.yml" ]]; then
 fi
 
 cd "$PROJECT_DIR"
-docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps django_template_seed
-docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps django_template_seed seed_roles
-docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps django_template_seed seed_notification_templates
+docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps ticket_sales_event_booking_system_backend_seed
+docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps ticket_sales_event_booking_system_backend_seed seed_roles
+docker compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps ticket_sales_event_booking_system_backend_seed seed_notification_templates

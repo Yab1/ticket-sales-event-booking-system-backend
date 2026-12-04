@@ -36,7 +36,7 @@ if CACHE_ENABLED:
                 "SOCKET_TIMEOUT": DJANGO_CACHE_REDIS_SOCKET_TIMEOUT,
                 "HEALTH_CHECK_INTERVAL": DJANGO_CACHE_REDIS_HEALTH_CHECK_INTERVAL,
             },
-            "KEY_PREFIX": "django_template",
+            "KEY_PREFIX": "ticket_sales_event_booking_system_backend",
         },
     }
 else:

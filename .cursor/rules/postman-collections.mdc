@@ -14,12 +14,12 @@ Apply when creating or editing files under `postman/`. Add new conventions to th
 
 - Name = resource only, **all lowercase**
 - No product/service prefix, no em dashes, no Title Case
-- **Filename** = `{resource}.postman_collection.json` (same resource name, no `django-template-` prefix)
+- **Filename** = `{resource}.postman_collection.json` (same resource name, no `ticket-sales-event-booking-system-backend-` prefix)
 
 ```
-❌ Django Template — Recipes
+❌ Ticket Sales Event Booking System — Recipes
 ❌ Recipes
-❌ django-template-recipes.postman_collection.json
+❌ ticket-sales-event-booking-system-backend-recipes.postman_collection.json
 ✅ recipes
 ✅ recipes.postman_collection.json
 ```

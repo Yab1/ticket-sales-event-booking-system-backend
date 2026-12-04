@@ -30,7 +30,7 @@ jobs:
       postgres:
         image: postgres:18
         env:
-          POSTGRES_DB: django_template
+          POSTGRES_DB: ticket_sales_event_booking_system_backend
           POSTGRES_USER: django_admin
           POSTGRES_PASSWORD: change_me
         ports:

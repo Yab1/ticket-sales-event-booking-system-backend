@@ -16,6 +16,6 @@ else
     echo "Skipping static files collection (COLLECT_STATIC=0)"
 fi
 
-echo "django-template-entrypoint: ready-for-gunicorn"
+echo "ticket-sales-event-booking-system-backend-entrypoint: ready-for-gunicorn"
 echo "Starting Gunicorn+Uvicorn (ASGI) on port ${PORT:-8000}..."
 exec gunicorn --config deploy/gunicorn.config.py config.asgi:application

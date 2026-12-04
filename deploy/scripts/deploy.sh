@@ -15,7 +15,7 @@ NGINX_TEMPLATE="$DEPLOY_DIR/nginx/app-active.conf.template"
 NGINX_ACTIVE="$DEPLOY_DIR/nginx/app-active.conf"
 HEALTH_PATH="/ready"
 SKIP_MIGRATE=false
-ENTRYPOINT_GUNICORN_MARKER="${ENTRYPOINT_GUNICORN_MARKER:-django-template-entrypoint: ready-for-gunicorn}"
+ENTRYPOINT_GUNICORN_MARKER="${ENTRYPOINT_GUNICORN_MARKER:-ticket-sales-event-booking-system-backend-entrypoint: ready-for-gunicorn}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -66,7 +66,7 @@ check_nginx_template() {
 }
 
 ensure_docker_networks() {
-    local nets=(django_template)
+    local nets=(ticket_sales_event_booking_system_backend)
     local net
     for net in "${nets[@]}"; do
         if docker network inspect "$net" >/dev/null 2>&1; then
@@ -81,23 +81,23 @@ ensure_docker_networks() {
 infer_active_slot_into() {
     local _outvar="$1"
     local blue_up=false green_up=false
-    docker ps --format '{{.Names}}' | grep -Fxq 'django_template_api_blue' && blue_up=true
-    docker ps --format '{{.Names}}' | grep -Fxq 'django_template_api_green' && green_up=true
+    docker ps --format '{{.Names}}' | grep -Fxq 'ticket_sales_event_booking_system_backend_api_blue' && blue_up=true
+    docker ps --format '{{.Names}}' | grep -Fxq 'ticket_sales_event_booking_system_backend_api_green' && green_up=true
 
     if $blue_up && $green_up; then
         local upstream=""
-        if docker ps --format '{{.Names}}' | grep -Fxq 'django_template_api_proxy'; then
-            upstream=$(docker exec django_template_api_proxy sh -c \
-                "grep -oE 'django_template_api_(blue|green)' /etc/nginx/conf.d/default.conf 2>/dev/null | head -1" \
+        if docker ps --format '{{.Names}}' | grep -Fxq 'ticket_sales_event_booking_system_backend_api_proxy'; then
+            upstream=$(docker exec ticket_sales_event_booking_system_backend_api_proxy sh -c \
+                "grep -oE 'ticket_sales_event_booking_system_backend_api_(blue|green)' /etc/nginx/conf.d/default.conf 2>/dev/null | head -1" \
                 || true)
         fi
         case "$upstream" in
-            django_template_api_blue)
+            ticket_sales_event_booking_system_backend_api_blue)
                 log_info "Both slots running; active=blue (from proxy)."
                 printf -v "$_outvar" '%s' 'blue'
                 return 0
                 ;;
-            django_template_api_green)
+            ticket_sales_event_booking_system_backend_api_green)
                 log_info "Both slots running; active=green (from proxy)."
                 printf -v "$_outvar" '%s' 'green'
                 return 0
@@ -126,14 +126,14 @@ write_nginx_upstream() {
 }
 
 recreate_proxy() {
-    log_info "Recreating django_template_api_proxy..."
-    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d --no-deps --force-recreate django_template_api_proxy
+    log_info "Recreating ticket_sales_event_booking_system_backend_api_proxy..."
+    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d --no-deps --force-recreate ticket_sales_event_booking_system_backend_api_proxy
 }
 
 ensure_workers() {
-    log_info "Starting/recreating django_template_worker and django_template_beat..."
+    log_info "Starting/recreating ticket_sales_event_booking_system_backend_worker and ticket_sales_event_booking_system_backend_beat..."
     docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d --no-deps --force-recreate \
-        django_template_worker django_template_beat
+        ticket_sales_event_booking_system_backend_worker ticket_sales_event_booking_system_backend_beat
 }
 
 run_migrate() {
@@ -142,7 +142,7 @@ run_migrate() {
         return 0
     fi
     log_info "Running one-shot migrate (API/worker never migrate)..."
-    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps django_template_migrate
+    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" --profile tools run --rm --no-deps ticket_sales_event_booking_system_backend_migrate
 }
 
 prune_old_release_tags() {
@@ -154,12 +154,12 @@ prune_old_release_tags() {
     local -A keep_ids=()
     local id name tag img_id
     local -a containers=(
-        django_template_api_blue
-        django_template_api_green
-        django_template_worker
-        django_template_beat
-        django_template_migrate
-        django_template_seed
+        ticket_sales_event_booking_system_backend_api_blue
+        ticket_sales_event_booking_system_backend_api_green
+        ticket_sales_event_booking_system_backend_worker
+        ticket_sales_event_booking_system_backend_beat
+        ticket_sales_event_booking_system_backend_migrate
+        ticket_sales_event_booking_system_backend_seed
     )
 
     id=$(docker image inspect -f '{{.Id}}' "${repo}:latest" 2>/dev/null || true)
@@ -224,7 +224,7 @@ docker_container_restart_count() {
 
 wait_entrypoint_reached_gunicorn() {
     local slot="$1"
-    local svc="django_template_api_${slot}"
+    local svc="ticket_sales_event_booking_system_backend_api_${slot}"
     local max_wait="${ENTRYPOINT_SERVER_WAIT_SECONDS:-600}"
     local elapsed=0
 
@@ -252,7 +252,7 @@ wait_entrypoint_reached_gunicorn() {
 
 wait_healthy() {
     local slot="$1"
-    local svc="django_template_api_${slot}"
+    local svc="ticket_sales_event_booking_system_backend_api_${slot}"
     local max_wait="${HEALTH_WAIT_SECONDS:-120}"
     local elapsed=0
 
@@ -298,7 +298,7 @@ deploy() {
     export DOCKER_BUILDKIT=1
     export COMPOSE_DOCKER_CLI_BUILD=1
     export DOCKER_BUILD_CONTEXT="$PROJECT_DIR"
-    export IMAGE_NAME="${IMAGE_NAME:-django_template:latest}"
+    export IMAGE_NAME="${IMAGE_NAME:-ticket_sales_event_booking_system_backend:latest}"
 
     compose_env_args=()
     [[ -f "$APP_ENV_FILE" ]] && compose_env_args+=(--env-file "$APP_ENV_FILE")
@@ -306,7 +306,7 @@ deploy() {
     CURRENT_COMMIT=$(git rev-parse HEAD 2>/dev/null || echo "unknown")
 
     log_info "Building Docker images..."
-    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" build --parallel django_template_api_blue
+    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" build --parallel ticket_sales_event_booking_system_backend_api_blue
 
     if [ "$CURRENT_COMMIT" != "unknown" ]; then
         docker tag "$IMAGE_NAME" "${IMAGE_NAME%:latest}:${CURRENT_COMMIT}" 2>/dev/null || true
@@ -319,9 +319,9 @@ deploy() {
 
     if [[ -z "$active_slot" ]]; then
         log_info "Cold start: active slot=blue"
-        write_nginx_upstream "django_template_api_blue"
-        log_info "Starting django_template_api_blue..."
-        docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d django_template_api_blue
+        write_nginx_upstream "ticket_sales_event_booking_system_backend_api_blue"
+        log_info "Starting ticket_sales_event_booking_system_backend_api_blue..."
+        docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d ticket_sales_event_booking_system_backend_api_blue
         if ! wait_healthy blue; then
             exit 1
         fi
@@ -346,22 +346,22 @@ deploy() {
     fi
 
     log_info "Blue-green: bringing up inactive slot ${new_slot} (traffic still on ${old_slot})..."
-    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d "django_template_api_${new_slot}"
+    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" up -d "ticket_sales_event_booking_system_backend_api_${new_slot}"
 
     if ! wait_healthy "$new_slot"; then
         exit 1
     fi
 
-    log_info "Switching proxy to django_template_api_${new_slot}..."
-    write_nginx_upstream "django_template_api_${new_slot}"
+    log_info "Switching proxy to ticket_sales_event_booking_system_backend_api_${new_slot}..."
+    write_nginx_upstream "ticket_sales_event_booking_system_backend_api_${new_slot}"
     recreate_proxy
     if ! wait_proxy_healthy; then
         log_error "Aborting before stopping ${old_slot}: fix nginx/proxy, then redeploy."
         exit 1
     fi
 
-    log_info "Stopping previous slot django_template_api_${old_slot}..."
-    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" stop "django_template_api_${old_slot}" || true
+    log_info "Stopping previous slot ticket_sales_event_booking_system_backend_api_${old_slot}..."
+    docker_compose -f "$COMPOSE_FILE" "${compose_env_args[@]}" stop "ticket_sales_event_booking_system_backend_api_${old_slot}" || true
 
     echo "$new_slot" >"$ACTIVE_SLOT_FILE"
     ensure_workers

@@ -88,7 +88,7 @@ NOTIFICATION_EMAIL_FROM: str = env.str(
     "NOTIFICATION_EMAIL_FROM",
     default=env.str("DEFAULT_FROM_EMAIL", default="noreply@localhost"),
 )
-EMAIL_FROM_NAME: str = env.str("DJANGO_EMAIL_FROM_NAME", default="django-template")
+EMAIL_FROM_NAME: str = env.str("DJANGO_EMAIL_FROM_NAME", default="ticket-sales-event-booking-system-backend")
 DEFAULT_FROM_EMAIL: str = env.str(
     "DEFAULT_FROM_EMAIL",
     default=f"{EMAIL_FROM_NAME} <{NOTIFICATION_EMAIL_FROM}>" if EMAIL_FROM_NAME else NOTIFICATION_EMAIL_FROM,

@@ -6,7 +6,7 @@ Third-party services for local and deployed runs. App code stays under `core/` a
 
 | File | Role |
 |------|------|
-| `compose.yml` | Shared project name and `django_template` network |
+| `compose.yml` | Shared project name and `ticket_sales_event_booking_system_backend` network |
 | `compose.postgres.yml` | Postgres 18 |
 | `compose.redis.yml` | Redis (cache and Channels; not Celery) |
 | `compose.rabbitmq.yml` | RabbitMQ and the management UI (Celery broker) |
@@ -51,7 +51,7 @@ App `.env` uses the same names:
 - `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, and `RABBITMQ_VHOST` match infra. Leave `CELERY_BROKER_URL` empty unless you need an override.
 - `DJANGO_CACHE_REDIS_URL` uses Redis DB `/1`. `DJANGO_CHANNEL_REDIS_URL` uses `/2`.
 - SMTP: `DJANGO_EMAIL_HOST=localhost`, `DJANGO_EMAIL_PORT=1025`.
-- MinIO: create `django-template-media` and `django-template-static` in the console once.
+- MinIO: create `ticket-sales-event-booking-system-backend-media` and `ticket-sales-event-booking-system-backend-static` in the console once.
 
 ## Jenkins
 

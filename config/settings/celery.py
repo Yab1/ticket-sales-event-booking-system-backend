@@ -15,11 +15,11 @@ def _amqp_broker_url() -> str:
     explicit = env.str("CELERY_BROKER_URL", default="").strip()
     if explicit:
         return explicit
-    user = quote(env.str("RABBITMQ_USER", default="django_template"), safe="")
+    user = quote(env.str("RABBITMQ_USER", default="ticket_sales_event_booking_system_backend"), safe="")
     password = quote(env.str("RABBITMQ_PASSWORD", default="change_me"), safe="")
     host = env.str("RABBITMQ_HOST", default="localhost")
     port = env.int("RABBITMQ_PORT", default=5672)
-    vhost = env.str("RABBITMQ_VHOST", default="django_template").lstrip("/")
+    vhost = env.str("RABBITMQ_VHOST", default="ticket_sales_event_booking_system_backend").lstrip("/")
     return f"amqp://{user}:{password}@{host}:{port}/{quote(vhost, safe='')}"
 
 
@@ -32,8 +32,8 @@ CELERY_TASK_SOFT_TIME_LIMIT = 20  # seconds
 CELERY_TASK_TIME_LIMIT = 30  # seconds
 CELERY_TASK_MAX_RETRIES = 3
 
-CELERY_TASK_DEFAULT_QUEUE = "django_template"
-CELERY_TASK_DEFAULT_ROUTING_KEY = "django_template"
+CELERY_TASK_DEFAULT_QUEUE = "ticket_sales_event_booking_system_backend"
+CELERY_TASK_DEFAULT_ROUTING_KEY = "ticket_sales_event_booking_system_backend"
 
 CELERY_TASK_ROUTES = {}
 
@@ -56,7 +56,7 @@ CELERY_BEAT_SCHEDULE: dict = {
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.django.base")
 
-app = Celery("django_template")
+app = Celery("ticket_sales_event_booking_system_backend")
 
 app.conf.timezone = "UTC"
 app.conf.enable_utc = True

@@ -87,7 +87,7 @@ class PwnedPasswordValidator:
         sha1 = hashlib.sha1(password.encode("utf-8")).hexdigest().upper()
         prefix, suffix = sha1[:5], sha1[5:]
 
-        app = getattr(settings, "APP_NAME", None) or "django-template"
+        app = getattr(settings, "APP_NAME", None) or "ticket-sales-event-booking-system-backend"
         headers = {
             "User-Agent": f"{app}-password-validator ({getattr(settings, 'APP_DOMAIN', app)})",
             "Add-Padding": "true",

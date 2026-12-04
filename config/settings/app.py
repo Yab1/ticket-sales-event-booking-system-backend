@@ -34,13 +34,13 @@ def get_app_public_base_url() -> str:
 
 APP_DOMAIN = get_app_public_base_url()
 
-APP_NAME = env.str("DJANGO_APP_NAME", default="django-template")
+APP_NAME = env.str("DJANGO_APP_NAME", default="ticket-sales-event-booking-system-backend")
 
 FRONTEND_URL = env.str("DJANGO_FRONTEND_URL", default="http://localhost:3000").rstrip("/")  # type: ignore[assignment]
 
 ENVIRONMENT = env.str("DJANGO_ENVIRONMENT", default="development")
 
-REFERENCE_ID_PLATFORM_PREFIX = env("DJANGO_REFERENCE_ID_PLATFORM_PREFIX", default="DT")
+REFERENCE_ID_PLATFORM_PREFIX = env("DJANGO_REFERENCE_ID_PLATFORM_PREFIX", default="TS")
 
 # Default DRF permission. Individual views can still set AllowAny / IsAuthenticated.
 AUTH_REQUIRED = env.bool("DJANGO_AUTH_REQUIRED", default=True)
@@ -70,7 +70,7 @@ def get_app_version() -> str:
     from importlib.metadata import PackageNotFoundError, version
 
     try:
-        return version("django-template")
+        return version("ticket-sales-event-booking-system-backend")
     except PackageNotFoundError:
         return "0.1.0"
 

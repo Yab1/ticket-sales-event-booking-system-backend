@@ -1,24 +1,24 @@
-name: django_template
+name: ticket_sales_event_booking_system_backend
 
 x-app: &app
   build:
     context: ${DOCKER_BUILD_CONTEXT:-..}
     dockerfile: deploy/Dockerfile
-  image: ${IMAGE_NAME:-django_template:latest}
+  image: ${IMAGE_NAME:-ticket_sales_event_booking_system_backend:latest}
   restart: unless-stopped
   env_file:
     - .env
   networks:
-    - django_template
+    - ticket_sales_event_booking_system_backend
 
 x-worker: &worker
   <<: *app
   entrypoint: ["./deploy/worker-entrypoint.sh"]
 
 services:
-  django_template_api_blue:
+  ticket_sales_event_booking_system_backend_api_blue:
     <<: *app
-    container_name: django_template_api_blue
+    container_name: ticket_sales_event_booking_system_backend_api_blue
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
       interval: 10s
@@ -26,9 +26,9 @@ services:
       retries: 12
       start_period: 40s
 
-  django_template_api_green:
+  ticket_sales_event_booking_system_backend_api_green:
     <<: *app
-    container_name: django_template_api_green
+    container_name: ticket_sales_event_booking_system_backend_api_green
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ready"]
       interval: 10s
@@ -36,9 +36,9 @@ services:
       retries: 12
       start_period: 40s
 
-  django_template_worker:
+  ticket_sales_event_booking_system_backend_worker:
     <<: *worker
-    container_name: django_template_worker
+    container_name: ticket_sales_event_booking_system_backend_worker
     command:
       - celery
       - -A
@@ -46,9 +46,9 @@ services:
       - worker
       - --loglevel=info
 
-  django_template_beat:
+  ticket_sales_event_booking_system_backend_beat:
     <<: *worker
-    container_name: django_template_beat
+    container_name: ticket_sales_event_booking_system_backend_beat
     command:
       - celery
       - -A
@@ -56,29 +56,29 @@ services:
       - beat
       - --loglevel=info
 
-  django_template_api_proxy:
+  ticket_sales_event_booking_system_backend_api_proxy:
     image: nginx:1.27-alpine
-    container_name: django_template_api_proxy
+    container_name: ticket_sales_event_booking_system_backend_api_proxy
     ports:
       - "${APP_PORT:-8000}:80"
     volumes:
       - ./nginx/app-active.conf:/etc/nginx/conf.d/default.conf:ro
     restart: unless-stopped
     networks:
-      - django_template
+      - ticket_sales_event_booking_system_backend
 
-  django_template_migrate:
+  ticket_sales_event_booking_system_backend_migrate:
     <<: *app
-    container_name: django_template_migrate
+    container_name: ticket_sales_event_booking_system_backend_migrate
     restart: "no"
     entrypoint: ["python", "manage.py"]
     command: ["migrate", "--noinput"]
     profiles:
       - tools
 
-  django_template_seed:
+  ticket_sales_event_booking_system_backend_seed:
     <<: *app
-    container_name: django_template_seed
+    container_name: ticket_sales_event_booking_system_backend_seed
     restart: "no"
     entrypoint: ["python", "manage.py"]
     command: ["load_superusers"]
@@ -88,6 +88,6 @@ services:
       - tools
 
 networks:
-  django_template:
-    name: django_template
+  ticket_sales_event_booking_system_backend:
+    name: ticket_sales_event_booking_system_backend
     external: true

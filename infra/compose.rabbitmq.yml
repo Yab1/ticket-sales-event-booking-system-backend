@@ -1,7 +1,7 @@
 services:
   rabbitmq:
     image: rabbitmq:${RABBITMQ_IMAGE_TAG:-3.13.7-management}
-    container_name: django_template_rabbitmq
+    container_name: ticket_sales_event_booking_system_backend_rabbitmq
     hostname: rabbitmq
     restart: unless-stopped
     env_file:
@@ -9,12 +9,12 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Set RABBITMQ_USER in .env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
-      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-django_template}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-ticket_sales_event_booking_system_backend}
     ports:
       - "${RABBITMQ_PORT:-5672}:5672"
       - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
     volumes:
-      - django_template_rabbitmq_data:/var/lib/rabbitmq
+      - ticket_sales_event_booking_system_backend_rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -22,11 +22,11 @@ services:
       retries: 10
       start_period: 30s
     networks:
-      - django_template
+      - ticket_sales_event_booking_system_backend
 
 volumes:
-  django_template_rabbitmq_data:
-    name: django_template_rabbitmq_data
+  ticket_sales_event_booking_system_backend_rabbitmq_data:
+    name: ticket_sales_event_booking_system_backend_rabbitmq_data
 
 networks:
-  django_template:
+  ticket_sales_event_booking_system_backend:

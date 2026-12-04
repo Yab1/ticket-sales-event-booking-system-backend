@@ -82,7 +82,7 @@ pipeline {
         success {
             script {
                 def message = """
-                    Infra deployment successful (django_template)
+                    Infra deployment successful (ticket_sales_event_booking_system_backend)
                     Job: ${env.JOB_NAME}
                     Build: #${env.BUILD_NUMBER}
                     Branch: ${env.GIT_BRANCH ?: 'N/A'}

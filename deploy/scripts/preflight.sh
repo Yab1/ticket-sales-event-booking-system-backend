@@ -47,7 +47,7 @@ else
     log_ok "docker compose OK"
 fi
 
-for net in django_template; do
+for net in ticket_sales_event_booking_system_backend; do
     if docker network inspect "$net" >/dev/null 2>&1; then
         log_ok "Docker network exists: $net"
     else
