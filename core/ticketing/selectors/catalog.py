@@ -1,5 +1,7 @@
 from uuid import UUID
 
+from django.contrib.auth.models import AnonymousUser
+from django.core.exceptions import ValidationError
 from django.http import Http404
 
 from core.security.services import user_has_permission
@@ -31,25 +33,33 @@ def _kept(filters: dict | None, keys: frozenset[str]) -> dict:
     return {key: value for key, value in raw.items() if key in keys and value not in (None, "")}
 
 
-def visible_events(*, user: User):
+def visible_events(*, user: User | AnonymousUser):
     qs = Event.objects.select_related("organizer")
+    if not getattr(user, "is_authenticated", False):
+        return qs.filter(status=Event.Status.PUBLISHED)
     if user_has_permission(user=user, action="ticketing:event:list_all"):
         return qs
     return (qs.filter(organizer__user=user) | qs.filter(status=Event.Status.PUBLISHED)).distinct()
 
 
-def event_get(*, event_id: UUID, user: User) -> Event:
+def event_get(*, event_id: UUID | str, user: User | AnonymousUser) -> Event:
+    qs = visible_events(user=user)
+    key = str(event_id).strip()
     try:
-        return visible_events(user=user).get(pk=event_id)
+        return qs.get(pk=UUID(key))
+    except (ValueError, ValidationError, Event.DoesNotExist):
+        pass
+    try:
+        return qs.get(reference_id__iexact=key)
     except Event.DoesNotExist as exc:
         raise Http404("Event not found.") from exc
 
 
-def event_list(*, filters: dict | None, user: User):
+def event_list(*, filters: dict | None, user: User | AnonymousUser):
     return EventFilter(_kept(filters, _EVENT_KEYS), queryset=visible_events(user=user)).qs
 
 
-def ticket_type_list(*, event_id: UUID, user: User):
+def ticket_type_list(*, event_id: UUID, user: User | AnonymousUser):
     event_get(event_id=event_id, user=user)
     return TicketType.objects.filter(event_id=event_id).order_by("name")
 

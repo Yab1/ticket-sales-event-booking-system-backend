@@ -3,6 +3,7 @@ from uuid import UUID
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from core.api.pagination import LimitOffsetPagination, get_paginated_response
@@ -64,8 +65,10 @@ class EventCreateApi(AuthorizedAPIView):
 
 
 class EventListApi(AuthorizedAPIView):
+    """Published events are public; authenticated users also see their own drafts."""
+
+    permission_classes = [AllowAny]
     authorization_resource_code = "Event"
-    authorization_action_any = ("ticketing:event:list_all", "ticketing:event:list")
 
     Pagination = _Pages
     QuerySerializer = EventListQuerySerializer
@@ -100,8 +103,10 @@ class EventListApi(AuthorizedAPIView):
 
 
 class EventGetApi(AuthorizedAPIView):
+    """Published event detail is public; drafts stay limited by visibility rules."""
+
+    permission_classes = [AllowAny]
     authorization_resource_code = "Event"
-    authorization_action = "ticketing:event:get"
 
     OutputSerializer = EventOutputSerializer
     SuccessResponseSerializer = build_success_response_serializer(
@@ -116,7 +121,7 @@ class EventGetApi(AuthorizedAPIView):
         summary="Get event",
     )
     @cache_api_response(namespace=CACHE_NAMESPACE, resource_id_kwarg="id")
-    def get(self, request, id: UUID) -> Response:
+    def get(self, request, id: str) -> Response:
         event = event_get(event_id=id, user=request.user)
         return Response(self.OutputSerializer(event, context={"request": request}).data, status=status.HTTP_200_OK)
 

@@ -3,6 +3,7 @@ from uuid import UUID
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from core.api.pagination import LimitOffsetPagination, get_paginated_response
@@ -71,8 +72,10 @@ class TicketTypeCreateApi(AuthorizedAPIView):
 
 
 class TicketTypeListApi(AuthorizedAPIView):
+    """Ticket types for published events are public for browsing and checkout prep."""
+
+    permission_classes = [AllowAny]
     authorization_resource_code = "TicketType"
-    authorization_action = "ticketing:ticket_type:list"
 
     Pagination = _Pages
     QuerySerializer = TicketTypeListQuerySerializer
