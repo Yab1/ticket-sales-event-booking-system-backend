@@ -4,6 +4,8 @@
 # rewrite the meaning of every stored amount.
 CURRENCY = "ETB"
 MINOR_UNITS_PER_MAJOR = 100
+OPENAPI_TAG_TICKETING = "ticketing"
+CACHE_NAMESPACE = "ticketing"
 
 
 def platform_fee_minor(*, gross_minor: int, fee_rate_bps: int) -> int:

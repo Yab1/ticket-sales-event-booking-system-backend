@@ -7,6 +7,7 @@ from drf_spectacular.utils import extend_schema_serializer
 from rest_framework import serializers as _s
 from rest_framework_simplejwt.serializers import TokenBlacklistSerializer, TokenObtainPairSerializer
 
+from core.ticketing.models import Organizer
 from core.users.constants import PASSWORD_MAX_LENGTH
 from core.users.serializers import UserCompactSerializer
 
@@ -42,6 +43,13 @@ class MeUserOutputSerializer(UserCompactSerializer):
             "Redirect to the set-password page when this is true."
         ),
     )
+    organizer_status = _s.SerializerMethodField()
+
+    def get_organizer_status(self, obj) -> str | None:
+        try:
+            return obj.organizer_profile.status
+        except Organizer.DoesNotExist:
+            return None
 
     def get_roles(self, obj) -> list[str]:
         return _roles_payload(obj)

@@ -1,8 +1,7 @@
 #!/bin/sh
 set -e
 
-# API entrypoint. Migrations run in the one-shot migrate container (deploy.sh).
-# This process only collectstatic (optional) then gunicorn.
+# Collect static files, then start gunicorn. Migrations run before this script.
 
 if [ -n "${DB_WAIT_SECONDS:-}" ]; then
     echo "Waiting for database... (${DB_WAIT_SECONDS}s)"

@@ -1,0 +1,55 @@
+# Reviewer stack. Postgres, Redis, and the API. Event covers live on the media volume.
+# Copy .env.example to .env, then: docker compose up --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DJANGO_DB_NAME:-ticket_sales_event_booking_system_backend}
+      POSTGRES_USER: ${DJANGO_DB_USER:-django_admin}
+      POSTGRES_PASSWORD: ${DJANGO_DB_PASSWORD:-change_me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DJANGO_DB_USER:-django_admin} -d ${DJANGO_DB_NAME:-ticket_sales_event_booking_system_backend}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DJANGO_DB_HOST: postgres
+      DJANGO_DB_PORT: "5432"
+      DJANGO_CACHE_REDIS_URL: redis://redis:6379/1
+      COLLECT_STATIC: "1"
+    ports:
+      - "${DJANGO_APP_PORT:-8000}:8000"
+    volumes:
+      - media_data:/usr/src/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    entrypoint: ["/usr/src/app/deploy/review-entrypoint.sh"]
+
+volumes:
+  postgres_data:
+  media_data:

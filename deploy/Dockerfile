@@ -53,11 +53,10 @@ RUN test -d /usr/src/app/.venv && echo "Virtual environment copied successfully"
 COPY --chown=appuser:app . .
 
 COPY --chown=appuser:app deploy/entrypoint.sh /usr/src/app/entrypoint.sh
-COPY --chown=appuser:app deploy/worker-entrypoint.sh /usr/src/app/deploy/worker-entrypoint.sh
-RUN chmod +x /usr/src/app/entrypoint.sh /usr/src/app/deploy/worker-entrypoint.sh
+RUN chmod +x /usr/src/app/entrypoint.sh /usr/src/app/deploy/review-entrypoint.sh
 
-RUN mkdir -p /usr/src/app/logs /usr/src/app/staticfiles && \
-    chown appuser:app /usr/src/app/logs /usr/src/app/staticfiles
+RUN mkdir -p /usr/src/app/logs /usr/src/app/staticfiles /usr/src/app/media && \
+    chown appuser:app /usr/src/app/logs /usr/src/app/staticfiles /usr/src/app/media
 
 USER appuser
 

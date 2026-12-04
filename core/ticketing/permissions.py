@@ -68,6 +68,7 @@ ATTENDEE_CODES = [
     "ticketing:payment:create",
     "ticketing:payment:simulate",
     "ticketing:ticket:list",
+    "ticketing:dashboard:get",
 ]
 
 POS_CODES = [
@@ -78,6 +79,7 @@ POS_CODES = [
     "ticketing:pos_sale:create",
     "ticketing:pos_sale:list",
     "ticketing:ticket:list",
+    "ticketing:dashboard:get",
 ]
 
 SCANNER_CODES = [
@@ -86,6 +88,7 @@ SCANNER_CODES = [
     "ticketing:event:get",
     "ticketing:ticket:validate",
     "ticketing:check_in:list",
+    "ticketing:dashboard:get",
 ]
 
 ORGANIZER_CODES = list(

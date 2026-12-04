@@ -5,9 +5,9 @@ Usage:
 
     from core.api.views import AuthorizedAPIView
 
-    class RecipeCreateApi(AuthorizedAPIView):
-        authorization_resource_code = "Recipe"
-        authorization_action = "cookbook:recipe:create"
+    class EventCreateApi(AuthorizedAPIView):
+        authorization_resource_code = "Event"
+        authorization_action = "ticketing:event:create"
 
         def post(self, request) -> Response:
             ...
