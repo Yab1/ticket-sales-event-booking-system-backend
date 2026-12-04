@@ -1,15 +1,11 @@
-import logging
 from typing import Any
 from uuid import UUID
 
-from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
 from core.users.authz import authorize
 from core.users.models import User
-
-logger = logging.getLogger(__name__)
 
 _USER_UPDATE_FIELDS = frozenset({
     "username",
@@ -35,7 +31,7 @@ def user_create(
     password: str | None = None,
     must_change_password: bool = False,
 ) -> User:
-    user = User.objects.create_user(  # pyright: ignore[reportCallIssue]
+    return User.objects.create_user(  # pyright: ignore[reportCallIssue]
         username,
         email,
         password=password,
@@ -45,19 +41,6 @@ def user_create(
         is_superuser=is_superuser,
         must_change_password=must_change_password,
     )
-    try:
-        from core.notifications.services import notification_notify
-
-        notification_notify(
-            user=user,
-            category="welcome",
-            event_code="user.created",
-            idempotency_key=f"user.created:{user.id}",
-            data={"message": f"Welcome to {settings.APP_NAME}.", "email": user.email},
-        )
-    except Exception:
-        logger.exception("Welcome notification failed user_id=%s", user.id)
-    return user
 
 
 @transaction.atomic

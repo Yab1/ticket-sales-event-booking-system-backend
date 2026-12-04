@@ -9,8 +9,7 @@ class _ReadyChecksSerializer(serializers.Serializer):
 
 
 class _HealthChecksSerializer(_ReadyChecksSerializer):
-    celery_broker = serializers.ChoiceField(choices=["ok", "error", "not_configured"])
-    minio = serializers.ChoiceField(choices=["ok", "error", "not_configured"])
+    pass
 
 
 class _HealthFlagsSerializer(serializers.Serializer):
@@ -21,19 +20,8 @@ class _HealthFlagsSerializer(serializers.Serializer):
     permissions = serializers.BooleanField()
     rate_limit = serializers.BooleanField()
     swagger = serializers.BooleanField()
-    seed = serializers.BooleanField()
-    files = serializers.BooleanField()
-    mail = serializers.BooleanField()
-    cache_enabled = serializers.BooleanField()
-    storage_driver = serializers.CharField()
     cache_backend = serializers.CharField()
-    celery_eager = serializers.BooleanField()
-    celery_broker_configured = serializers.BooleanField()
-    minio_storage = serializers.BooleanField()
     cors = serializers.BooleanField()
-    sentry = serializers.BooleanField()
-    email_backend = serializers.CharField()
-    channels_backend = serializers.CharField()
 
 
 @extend_schema_serializer(component_name="SystemLiveOutput")

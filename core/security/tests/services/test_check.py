@@ -26,7 +26,7 @@ class PermissionCheckTests:
             phone=251911000301,
             superuser=True,
         )
-        assert user_has_permission(user=admin, action="cookbook:recipe:publish") is True
+        assert user_has_permission(user=admin, action="ticketing:event:publish") is True
 
     def test_staff_without_role_denied(self):
         staff = _user(username="sec_staff", email="sec_staff@example.com", phone=251911000302)
@@ -36,9 +36,9 @@ class PermissionCheckTests:
 
     def test_granted_code_allowed(self):
         user = _user(username="sec_ok", email="sec_ok@example.com", phone=251911000303)
-        grant_permissions(user=user, codes=["cookbook:recipe:publish"])
-        assert user_has_permission(user=user, action="cookbook:recipe:publish") is True
-        assert user_has_permission(user=user, action="cookbook:recipe:delete") is False
+        grant_permissions(user=user, codes=["ticketing:event:publish"])
+        assert user_has_permission(user=user, action="ticketing:event:publish") is True
+        assert user_has_permission(user=user, action="ticketing:event:cancel") is False
 
     def test_authorize_raises_without_perm(self):
         user = _user(username="sec_no", email="sec_no@example.com", phone=251911000304)

@@ -37,13 +37,11 @@ class SystemReady:
 
 @dataclass(frozen=True, slots=True)
 class SystemHealthChecks:
-    """Ready probes plus optional diagnostic components."""
+    """Same probes as readiness."""
 
     database: ComponentStatus
     schema: SchemaStatus
     cache: OptionalComponentStatus
-    celery_broker: OptionalComponentStatus
-    minio: OptionalComponentStatus
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,19 +55,8 @@ class SystemHealthFlags:
     permissions: bool
     rate_limit: bool
     swagger: bool
-    seed: bool
-    files: bool
-    mail: bool
-    cache_enabled: bool
-    storage_driver: str
     cache_backend: str
-    celery_eager: bool
-    celery_broker_configured: bool
-    minio_storage: bool
     cors: bool
-    sentry: bool
-    email_backend: str
-    channels_backend: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,8 +68,3 @@ class SystemHealth:
     env: str
     checks: SystemHealthChecks
     flags: SystemHealthFlags
-
-
-# Back-compat aliases used by older imports.
-MinioHealthStatus = OptionalComponentStatus
-CeleryBrokerHealthStatus = OptionalComponentStatus

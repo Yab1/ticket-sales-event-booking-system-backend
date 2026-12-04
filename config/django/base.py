@@ -19,9 +19,6 @@ LOCAL_APPS = [
     "core.security.apps.SecurityConfig",
     "core.authentication.apps.AuthenticationConfig",
     "core.systems.apps.SystemsConfig",
-    "core.notifications.apps.NotificationsConfig",
-    "core.files.apps.FilesConfig",
-    "core.cookbook.apps.CookbookConfig",
     "core.ticketing.apps.TicketingConfig",
 ]
 
@@ -32,14 +29,8 @@ THIRD_PARTY_APPS: list[str] = [
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "django_filters",
-    "django_celery_beat",
-    "django_celery_results",
-    "django_extensions",
-    "guardian",
 ]
 INSTALLED_APPS: list[str] = [
-    "daphne",
-    "channels",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -166,28 +157,17 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTHENTICATION_BACKENDS = (
     "core.authentication.backends.EmailOrUsernameModelBackend",
     "django.contrib.auth.backends.ModelBackend",
-    "guardian.backends.ObjectPermissionBackend",
 )
-
-ANONYMOUS_USER_NAME = None
 
 from config.settings.app import *  # noqa
 from config.settings.cache import *  # noqa
-from config.settings.channels import *  # noqa
-from config.settings.celery import *  # noqa
 from config.settings.cors import *  # noqa
-from config.settings.debug_toolbar.settings import *  # noqa
-from config.settings.debug_toolbar.setup import DebugToolbarSetup  # noqa
-from config.settings.silk.settings import *  # noqa
-from config.settings.silk.setup import SilkSetup  # noqa
 from config.settings.files_and_storages import *  # noqa
 from config.settings.logging import *  # noqa
 from config.settings.rest_framework import *  # noqa
 from config.settings.sessions import *  # noqa
 from config.settings.simple_jwt import *  # noqa
 from config.settings.swagger import *  # noqa
-from config.settings.sentry import *  # noqa
-from config.settings.notifications import *  # noqa
 
 if TRUSTED_PROXIES:  # noqa: F405
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -195,6 +175,3 @@ if TRUSTED_PROXIES:  # noqa: F405
 
 if not CORS_ENABLED:  # noqa: F405
     MIDDLEWARE = [m for m in MIDDLEWARE if m != "corsheaders.middleware.CorsMiddleware"]
-
-INSTALLED_APPS, MIDDLEWARE = DebugToolbarSetup.do_settings(INSTALLED_APPS, MIDDLEWARE)
-INSTALLED_APPS, MIDDLEWARE = SilkSetup.do_settings(INSTALLED_APPS, MIDDLEWARE)

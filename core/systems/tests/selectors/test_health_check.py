@@ -41,25 +41,8 @@ class SystemHealthSelectorTests:
         result = system_health_get()
         assert result.status == "ok"
         assert result.env
-        assert result.checks.celery_broker == "not_configured"
-        assert result.checks.minio == "not_configured"
-        assert result.flags.celery_eager is True
-        assert result.flags.minio_storage is False
+        assert result.checks.database == "ok"
         assert result.flags.app_name
         assert result.flags.auth_required is True
         assert result.flags.permissions is True
         assert result.flags.rate_limit is False
-
-    def test_extra_probe_error_does_not_fail_status(self, monkeypatch):
-        monkeypatch.setattr(
-            "core.systems.selectors.health_check._check_celery_broker",
-            lambda: "error",
-        )
-        monkeypatch.setattr(
-            "core.systems.selectors.health_check._check_minio",
-            lambda: "error",
-        )
-        result = system_health_get()
-        assert result.status == "ok"
-        assert result.checks.celery_broker == "error"
-        assert result.checks.minio == "error"

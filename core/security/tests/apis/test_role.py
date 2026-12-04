@@ -36,9 +36,9 @@ class SecurityApiTests:
         created = self.client.post(
             f"{_URL}roles/create/",
             {
-                "code": "cookbook_writer",
-                "name": "Cookbook writer",
-                "permission_codes": ["cookbook:recipe:create", "cookbook:recipe:list"],
+                "code": "event_writer",
+                "name": "Event writer",
+                "permission_codes": ["ticketing:event:create", "ticketing:event:list"],
             },
             format="json",
         )
@@ -60,7 +60,7 @@ class SecurityApiTests:
         mine = self.client.get(f"{_URL}me/permissions/")
         assert mine.status_code == 200
         codes = mine.json()["result"]["codes"]
-        assert "cookbook:recipe:create" in codes
+        assert "ticketing:event:create" in codes
         assert mine.json()["result"]["is_superuser"] is False
 
         self.client.force_authenticate(user=admin)
@@ -69,7 +69,7 @@ class SecurityApiTests:
 
     def test_non_admin_cannot_create_role(self):
         user = _user(username="sec_api_no", email="sec_api_no@example.com", phone=251911000323)
-        grant_permissions(user=user, codes=["cookbook:recipe:list"])
+        grant_permissions(user=user, codes=["ticketing:event:list"])
         self.client.force_authenticate(user=user)
         response = self.client.post(
             f"{_URL}roles/create/",

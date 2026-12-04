@@ -2,7 +2,7 @@
 Django REST framework configuration.
 
 Includes optional features: browsable API (Markdown, Pygments), filtering (django-filter),
-OpenAPI 3 / Swagger via drf-spectacular, and object-level permissions (django-guardian).
+OpenAPI 3 / Swagger via drf-spectacular.
 """
 
 from typing import Any

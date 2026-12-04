@@ -58,9 +58,6 @@ RATE_LIMIT_READ = env.int("DJANGO_RATE_LIMIT_READ", default=600)
 # Skip load_superusers when false (deploy seed stage still calls the command).
 SEED_ENABLED = env.bool("DJANGO_SEED_ENABLED", default=True)
 
-# House style specimen (`core.cookbook`). Routes + admin off when false.
-COOKBOOK_ENABLED = env.bool("DJANGO_COOKBOOK_ENABLED", default=True)
-
 # How long an unpaid online booking holds ticket inventory.
 TICKETING_BOOKING_HOLD_MINUTES = env.int("DJANGO_TICKETING_BOOKING_HOLD_MINUTES", default=15)
 

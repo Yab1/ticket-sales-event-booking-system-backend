@@ -65,9 +65,3 @@ if getattr(settings, "DEBUG", False):
     ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-from config.settings.debug_toolbar.setup import DebugToolbarSetup  # noqa
-from config.settings.silk.setup import SilkSetup  # noqa
-
-urlpatterns = DebugToolbarSetup.do_urls(urlpatterns)
-urlpatterns = SilkSetup.do_urls(urlpatterns)

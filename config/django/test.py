@@ -30,13 +30,6 @@ class DisableMigrations:
 
 MIGRATION_MODULES = DisableMigrations()
 
-# Disable external services
-CELERY_TASK_ALWAYS_EAGER = True
-CELERY_TASK_EAGER_PROPAGATES = True
-
-# Off, or a run at night would hold every SMS until morning. A quiet-hours test sets it.
-NOTIFICATION_QUIET_HOURS = None
-
 # Faster password hashing for tests
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
@@ -56,12 +49,6 @@ MIDDLEWARE = [
 # Test-specific settings
 TENANT_ROUTING_ENABLED = False  # Disable tenant routing in tests
 
-# Disable debug toolbar in tests
-DEBUG_TOOLBAR_CONFIG = {"SHOW_TOOLBAR_CALLBACK": lambda request: False}
-
-# Disable silk in tests
-SILK_ENABLED = False
-
 # Disable file storage (use in-memory for tests)
 DEFAULT_FILE_STORAGE = "django.core.files.storage.InMemoryStorage"
 STORAGES = {
@@ -73,13 +60,6 @@ STORAGES = {
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.dummy.DummyCache",
-    },
-}
-
-# Single-process tests: no Redis channel layer required
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer",
     },
 }
 

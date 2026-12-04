@@ -34,8 +34,6 @@ CORS_ORIGIN_WHITELIST = env.list("DJANGO_CORS_ORIGIN_WHITELIST", default=[])  # 
 CORS_ALLOWED_ORIGINS = CORS_ORIGIN_WHITELIST
 
 # Disable GraphiQL in production for security
-ENABLE_GRAPHIQL = False
-
 # REST Framework production settings
 rest_framework_config = globals().get("REST_FRAMEWORK")
 if isinstance(rest_framework_config, dict):
@@ -61,6 +59,3 @@ if isinstance(rest_framework_config, dict):
             "write": f"{RATE_LIMIT_WRITE}/min",
             "auth": f"{RATE_LIMIT_AUTH}/min",
         }
-
-# Specimen app stays in INSTALLED_APPS for migrations; do not expose routes/admin.
-COOKBOOK_ENABLED = env.bool("DJANGO_COOKBOOK_ENABLED", default=False)

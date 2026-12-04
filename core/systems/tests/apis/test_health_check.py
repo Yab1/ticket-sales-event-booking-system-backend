@@ -34,13 +34,11 @@ class SystemProbeApiTests:
         result = response.json()["result"]
         assert result["status"] == "ok"
         assert result["checks"]["database"] == "ok"
-        assert result["checks"]["celery_broker"] == "not_configured"
-        assert result["checks"]["minio"] == "not_configured"
+        assert result["checks"]["cache"] == "not_configured"
         assert isinstance(result["flags"], dict)
         assert "environment" in result["flags"]
         assert "auth_required" in result["flags"]
-        assert "storage_driver" in result["flags"]
-        assert "kafka" not in result["flags"]
+        assert "cache_backend" in result["flags"]
 
     def test_ready_503_when_database_down(self, monkeypatch):
         monkeypatch.setattr(

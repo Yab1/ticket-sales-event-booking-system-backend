@@ -1,4 +1,5 @@
 import pytest
+from django.conf import settings
 from django.core.exceptions import ValidationError
 
 from core.security.models import UserRole
@@ -21,14 +22,15 @@ class RoleServiceTests:
     def test_create_with_codes_and_assign(self):
         user = _user(username="sec_role_a", email="sec_role_a@example.com", phone=251911000311)
         role = role_create(
-            code="cookbook_author",
-            name="Cookbook author",
-            permission_codes=["cookbook:recipe:create", "cookbook:recipe:list"],
+            code="event_author",
+            name="Event author",
+            permission_codes=["ticketing:event:create", "ticketing:event:list"],
         )
-        assert role.reference_id.startswith("DT-ROL-")
+        prefix = settings.REFERENCE_ID_PLATFORM_PREFIX
+        assert role.reference_id.startswith(f"{prefix}-ROL-")
         assert set(role.permissions.values_list("code", flat=True)) == {
-            "cookbook:recipe:create",
-            "cookbook:recipe:list",
+            "ticketing:event:create",
+            "ticketing:event:list",
         }
         user_role_assign(user=user, role=role)
         assert UserRole.objects.filter(user=user, role=role).count() == 1
@@ -41,16 +43,16 @@ class RoleServiceTests:
         role = role_create(
             code="swap",
             name="Swap",
-            permission_codes=["cookbook:recipe:list"],
+            permission_codes=["ticketing:event:list"],
         )
-        role_update(role_id=role.id, data={"permission_codes": ["cookbook:recipe:publish"]})
-        assert list(role.permissions.values_list("code", flat=True)) == ["cookbook:recipe:publish"]
+        role_update(role_id=role.id, data={"permission_codes": ["ticketing:event:publish"]})
+        assert list(role.permissions.values_list("code", flat=True)) == ["ticketing:event:publish"]
 
     def test_revoke_drops_perm(self):
         user = _user(username="sec_role_b", email="sec_role_b@example.com", phone=251911000312)
-        grant_permissions(user=user, codes=["cookbook:recipe:list"])
+        grant_permissions(user=user, codes=["ticketing:event:list"])
         link = UserRole.objects.get(user=user)
         user_role_revoke(user_id=user.id, role_id=link.role_id)
         from core.security.services import user_has_permission
 
-        assert user_has_permission(user=user, action="cookbook:recipe:list") is False
+        assert user_has_permission(user=user, action="ticketing:event:list") is False

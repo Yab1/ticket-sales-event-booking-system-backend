@@ -46,24 +46,16 @@ update: install migrate precommit ## Install, migrate, and install hooks
 include makefiles/Makefile.git.mk
 include makefiles/Makefile.django.mk
 include makefiles/Makefile.dev.mk
-include makefiles/Makefile.celery.mk
 include makefiles/Makefile.misc.mk
 include makefiles/Makefile.testing.mk
-include deploy/Makefile
 
-.PHONY: infra-up infra-up-core infra-up-scanning infra-down deploy-seed
+.PHONY: infra-up infra-up-core infra-down
 
-infra-up-core: ## Start Postgres, Redis, and RabbitMQ
+infra-up-core: ## Start Postgres and Redis
 	@$(MAKE) -C infra up-core
 
-infra-up: ## Start Postgres, Redis, RabbitMQ, Mailpit, and MinIO
+infra-up: ## Start Postgres and Redis
 	@$(MAKE) -C infra up
-
-infra-up-scanning: ## Start infra plus ClamAV
-	@$(MAKE) -C infra up-scanning
 
 infra-down: ## Stop infra
 	@$(MAKE) -C infra down
-
-deploy-seed: ## Run load_superusers, seed_roles, and notification templates
-	@$(MAKE) -C . -f deploy/Makefile seed

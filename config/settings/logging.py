@@ -211,7 +211,6 @@ if DEBUG_MODE:
     db_handlers = ["detailed_file_handler"]
     security_handlers = ["console_handler", "error_file_handler"]
     app_handlers = ["console_handler", "detailed_file_handler"]
-    third_party_handlers = ["console_handler", "file_handler"]
     audit_handlers = ["console_handler", "detailed_file_handler"]
 else:
     # Production: console only (Promtail reads Docker container logs)
@@ -222,7 +221,6 @@ else:
     db_handlers = ["console_handler"]
     security_handlers = ["console_handler"]
     app_handlers = ["console_handler"]
-    third_party_handlers = ["console_handler"]
     audit_handlers = ["console_handler"]
 
 LOGGERS = {
@@ -261,12 +259,6 @@ LOGGERS = {
     "core": {
         "handlers": app_handlers,
         "level": "DEBUG",
-        "propagate": False,
-    },
-    # Third-party loggers
-    "celery": {
-        "handlers": third_party_handlers,
-        "level": "INFO",
         "propagate": False,
     },
     # Security and audit

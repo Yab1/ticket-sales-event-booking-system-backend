@@ -1,46 +1,32 @@
 [project]
 name = "ticket-sales-event-booking-system-backend"
 version = "0.1.0"
-description = "Ticket sales event booking system API (DRF, JWT, Celery)"
+description = "Ticket sales and event booking API"
 requires-python = ">=3.12"
 dependencies = [
     "Django==5.2.13",
+    "argon2-cffi==25.1.0",
     "django-environ==0.11.2",
     "psycopg2-binary==2.9.10",
     "djangorestframework-simplejwt==5.5.1",
     "whitenoise==6.5.0",
     "django-cors-headers==4.3.1",
-    "django-extensions==3.2.3",
     "pillow==12.2.0",
     "djangorestframework==3.16.1",
     "drf-spectacular==0.29.0",
     "django-filter==25.2",
     "PyYAML==6.0.3",
     "uritemplate==4.2.0",
-    "django-guardian==3.3.0",
-    "django-storages==1.14.2",
-    "django-minio-storage==0.5.8",
-    "google-cloud-storage==2.19.0",
-    "channels==4.1.0",
-    "channels-redis>=4.2,<5",
-    "daphne==4.1.2",
     "httpx==0.28.1",
-    "requests==2.33.1",
-    "celery==5.5.3",
-    "django-celery-results==2.6.0",
-    "django-celery-beat==2.8.1",
     "gunicorn==22.0.0",
     "uvicorn[standard]==0.32.1",
     "setuptools==78.1.1",
-    "sentry-sdk==2.30.0",
     "python-json-logger==4.0.0",
     "django-redis==6.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "django-debug-toolbar==4.3.0",
-    "django-silk==5.5.0",
     "mypy==1.18.2",
     "django-stubs==6.0.1",
     "django-stubs-ext==6.0.1",
