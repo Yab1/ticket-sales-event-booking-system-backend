@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractUser, PermissionsMixin
 from django.contrib.auth.models import BaseUserManager as BUM  # noqa: N817
 from django.contrib.auth.password_validation import validate_password
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 from core.common.mixins import SoftDeleteMixin, VisibleMixin
@@ -21,7 +22,7 @@ class BaseUserManager(BUM):
         if not email:
             raise ValueError("Users must have an email address")
 
-        email = self.normalize_email(email)
+        email = self.normalize_email(email).lower()
         username = self.model.normalize_username(username)
         user = self.model(username=username, email=email, **extra_fields)
 
@@ -67,7 +68,7 @@ class User(VisibleMixin, SoftDeleteMixin, BaseUser, AbstractUser, PermissionsMix
         blank=False,
         max_length=255,
         unique=True,
-        help_text=_("Primary email address used for login and notifications."),
+        help_text=_("Primary email address used for login and notifications. Stored lowercase."),
     )
     phone_number = models.PositiveBigIntegerField(
         unique=True,
@@ -111,6 +112,17 @@ class User(VisibleMixin, SoftDeleteMixin, BaseUser, AbstractUser, PermissionsMix
         verbose_name_plural = _("Users")
         ordering = ["-created_at"]
         default_related_name = "users"
+        constraints = [
+            models.UniqueConstraint(
+                Lower("email"),
+                name="users_user_email_ci_uniq",
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.email:
+            self.email = self.email.strip().lower()
 
     def __str__(self) -> str:
         return f"{self.username} <{self.email}>"

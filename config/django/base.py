@@ -22,6 +22,7 @@ LOCAL_APPS = [
     "core.notifications.apps.NotificationsConfig",
     "core.files.apps.FilesConfig",
     "core.cookbook.apps.CookbookConfig",
+    "core.ticketing.apps.TicketingConfig",
 ]
 
 THIRD_PARTY_APPS: list[str] = [

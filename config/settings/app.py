@@ -61,6 +61,9 @@ SEED_ENABLED = env.bool("DJANGO_SEED_ENABLED", default=True)
 # House style specimen (`core.cookbook`). Routes + admin off when false.
 COOKBOOK_ENABLED = env.bool("DJANGO_COOKBOOK_ENABLED", default=True)
 
+# How long an unpaid online booking holds ticket inventory.
+TICKETING_BOOKING_HOLD_MINUTES = env.int("DJANGO_TICKETING_BOOKING_HOLD_MINUTES", default=15)
+
 # CIDRs / IPs that may send X-Forwarded-For. Empty = trust REMOTE_ADDR only.
 TRUSTED_PROXIES = env.list("DJANGO_TRUSTED_PROXIES", default=[])
 
