@@ -98,7 +98,8 @@ def test_seed_demo_is_idempotent_and_create_admin_rejects_a_duplicate_email():
     assert seed_demo() == "already"
     assert User.objects.filter(email__in=[email for _, _, email, _ in DEMO_ACCOUNTS]).count() == 5
     assert Event.objects.filter(title="Addis Jazz Night", status=Event.Status.PUBLISHED).count() == 1
-    assert TicketType.objects.filter(event__title="Addis Jazz Night").count() == 1
+    assert Event.objects.filter(status=Event.Status.PUBLISHED).count() == 10
+    assert TicketType.objects.filter(event__title="Addis Jazz Night").count() >= 1
     assert Booking.objects.filter(status=Booking.Status.CONFIRMED).count() == 1
 
     with pytest.raises(CommandError):

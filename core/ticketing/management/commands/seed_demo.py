@@ -5,7 +5,7 @@ from core.ticketing.services.demo import seed_demo
 
 
 class Command(BaseCommand):
-    help = "Load the five demo roles, a published event, and one paid ticket."
+    help = "Load demo roles, ten Ethiopian published events with covers, and one paid ticket."
 
     def handle(self, *args, **options):
         state = seed_demo()
