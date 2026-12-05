@@ -19,23 +19,21 @@ from core.ticketing.models import (
     TicketType,
 )
 
-admin.site.register(
-    [
-        Organizer,
-        PosAccount,
-        ScannerAccount,
-        Event,
-        TicketType,
-        EventPosAssignment,
-        EventScannerAssignment,
-        Booking,
-        BookingItem,
-        Payment,
-        Ticket,
-        TicketCheckIn,
-        PlatformSettings,
-        PayoutAccount,
-        PayoutRequest,
-        FinancialTransaction,
-    ]
-)
+admin.site.register([
+    Organizer,
+    PosAccount,
+    ScannerAccount,
+    Event,
+    TicketType,
+    EventPosAssignment,
+    EventScannerAssignment,
+    Booking,
+    BookingItem,
+    Payment,
+    Ticket,
+    TicketCheckIn,
+    PlatformSettings,
+    PayoutAccount,
+    PayoutRequest,
+    FinancialTransaction,
+])

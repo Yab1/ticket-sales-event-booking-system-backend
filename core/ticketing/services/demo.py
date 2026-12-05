@@ -131,8 +131,7 @@ DEMO_EVENTS = (
     {
         "title": "Bole Night Session",
         "description": (
-            "A late-night DJ session in Bole with Afro-house, Ethio-electronic sets, and a "
-            "premium club atmosphere."
+            "A late-night DJ session in Bole with Afro-house, Ethio-electronic sets, and a premium club atmosphere."
         ),
         "category": Event.Category.CONCERT,
         "venue": "Club Aladdin, Bole",

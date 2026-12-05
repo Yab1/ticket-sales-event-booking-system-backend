@@ -113,15 +113,13 @@ class PosSaleListApi(AuthorizedAPIView):
             view=self,
         )
         if isinstance(response.data, dict):
-            response.data = OrderedDict(
-                [
-                    ("limit", response.data.get("limit")),
-                    ("offset", response.data.get("offset")),
-                    ("count", response.data.get("count")),
-                    ("tickets_sold", tickets_sold),
-                    ("next", response.data.get("next")),
-                    ("previous", response.data.get("previous")),
-                    ("results", response.data.get("results")),
-                ]
-            )
+            response.data = OrderedDict([
+                ("limit", response.data.get("limit")),
+                ("offset", response.data.get("offset")),
+                ("count", response.data.get("count")),
+                ("tickets_sold", tickets_sold),
+                ("next", response.data.get("next")),
+                ("previous", response.data.get("previous")),
+                ("results", response.data.get("results")),
+            ])
         return response

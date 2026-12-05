@@ -65,9 +65,7 @@ def _resolve_approved_organizer(*, actor: User, organizer_id: UUID | None) -> Or
     except Organizer.DoesNotExist as exc:
         raise Http404("Organizer not found.") from exc
 
-    if profile.user_id != actor.id and not user_has_permission(
-        user=actor, action="ticketing:event:list_all"
-    ):
+    if profile.user_id != actor.id and not user_has_permission(user=actor, action="ticketing:event:list_all"):
         raise ValidationError({"organizer_id": "You cannot manage staff for this organizer."})
     if profile.status != Organizer.Status.APPROVED:
         raise ValidationError({"organizer": "Only an approved organizer can receive staff accounts."})
