@@ -72,9 +72,15 @@ def _bookings_for(user: User):
     return visible.distinct()
 
 
-def booking_get(*, booking_id: UUID, user: User) -> Booking:
+def booking_get(*, booking_id: UUID | str, user: User) -> Booking:
+    qs = _bookings_for(user)
+    key = str(booking_id).strip()
     try:
-        return _bookings_for(user).get(pk=booking_id)
+        return qs.get(pk=UUID(key))
+    except (ValueError, ValidationError, Booking.DoesNotExist):
+        pass
+    try:
+        return qs.get(reference_id__iexact=key)
     except Booking.DoesNotExist as exc:
         raise Http404("Booking not found.") from exc
 

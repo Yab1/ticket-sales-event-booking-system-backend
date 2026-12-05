@@ -1,5 +1,4 @@
 from typing import Any, cast
-from uuid import UUID
 
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
@@ -111,6 +110,6 @@ class BookingGetApi(AuthorizedAPIView):
         summary="Get booking",
     )
     @cache_api_response(namespace=CACHE_NAMESPACE, resource_id_kwarg="id")
-    def get(self, request, id: UUID) -> Response:
+    def get(self, request, id: str) -> Response:
         booking = booking_get(booking_id=id, user=request.user)
         return Response(self.OutputSerializer(booking).data, status=status.HTTP_200_OK)
