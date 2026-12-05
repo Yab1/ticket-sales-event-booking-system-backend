@@ -16,6 +16,7 @@ from core.ticketing.serializers.finance import (
     BalanceOutputSerializer,
     PayoutAccountCreateInputSerializer,
     PayoutAccountOutputSerializer,
+    PayoutAccountUpdateInputSerializer,
     PayoutRequestCreateInputSerializer,
     PayoutRequestListQuerySerializer,
     PayoutRequestOutputSerializer,
@@ -24,6 +25,7 @@ from core.ticketing.serializers.finance import (
 from core.ticketing.services import (
     balance_for_organizer,
     payout_account_create,
+    payout_account_update,
     payout_request_approve,
     payout_request_create,
     payout_request_reject,
@@ -119,6 +121,37 @@ class PayoutAccountListApi(AuthorizedAPIView):
             request=request,
             view=self,
         )
+
+
+class PayoutAccountUpdateApi(AuthorizedAPIView):
+    authorization_resource_code = "PayoutAccount"
+    authorization_action = "ticketing:payout_account:update"
+
+    InputSerializer = PayoutAccountUpdateInputSerializer
+    OutputSerializer = PayoutAccountOutputSerializer
+    SuccessResponseSerializer = build_success_response_serializer(
+        component_name="PayoutAccountUpdateSuccessResponse",
+        result_serializer=OutputSerializer,
+    )
+
+    @extend_schema(
+        operation_id="ticketing_payout_account_update",
+        tags=[OPENAPI_TAG_TICKETING],
+        request=InputSerializer,
+        responses={200: SuccessResponseSerializer, **OPENAPI_VALIDATION_ERRORS},
+        summary="Update a payout account",
+    )
+    def patch(self, request, id: UUID) -> Response:
+        serializer = self.InputSerializer(data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        data = cast(dict[str, Any], serializer.validated_data)
+        account = payout_account_update(
+            payout_account_id=id,
+            organizer_user=request.user,
+            data=data,
+        )
+        bust_ticketing_cache()
+        return Response(self.OutputSerializer(account).data, status=status.HTTP_200_OK)
 
 
 class PayoutRequestCreateApi(AuthorizedAPIView):

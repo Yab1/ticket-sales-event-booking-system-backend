@@ -22,7 +22,7 @@ from core.ticketing.models import (
 from core.users.models import User
 
 _EVENT_KEYS = frozenset({"status", "category", "title", "order_by"})
-_BOOKING_KEYS = frozenset({"status", "event_id", "order_by"})
+_BOOKING_KEYS = frozenset({"status", "event_id", "order_by", "q"})
 _TICKET_KEYS = frozenset({"status", "event_id"})
 _ORGANIZER_KEYS = frozenset({"status"})
 _PAYOUT_KEYS = frozenset({"status"})
@@ -86,7 +86,17 @@ def booking_get(*, booking_id: UUID | str, user: User) -> Booking:
 
 
 def booking_list(*, filters: dict | None, user: User):
-    return BookingFilter(_kept(filters, _BOOKING_KEYS), queryset=_bookings_for(user)).qs
+    raw = dict(filters or {})
+    scope = str(raw.pop("scope", "") or "").strip().lower()
+    qs = _bookings_for(user)
+    if scope == "mine":
+        qs = qs.filter(attendee=user)
+    elif scope == "hosted":
+        if user_has_permission(user=user, action="ticketing:booking:list_all"):
+            qs = qs
+        else:
+            qs = qs.filter(event__organizer__user=user)
+    return BookingFilter(_kept(raw, _BOOKING_KEYS), queryset=qs).qs
 
 
 def pos_sale_list(*, filters: dict | None, user: User):

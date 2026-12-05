@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from django.core.exceptions import ValidationError
@@ -32,6 +33,32 @@ def payout_account_create(
     account.full_clean()
     account.save()
     return account
+
+
+@transaction.atomic
+def payout_account_update(*, payout_account_id: UUID, organizer_user: User, data: dict[str, Any]) -> PayoutAccount:
+    _approved_organizer(organizer_user=organizer_user)
+    account = payout_account_for_organizer(
+        payout_account_id=payout_account_id,
+        organizer_user=organizer_user,
+    )
+    locked = PayoutAccount.objects.select_for_update().get(pk=account.pk)
+    if "holder_name" in data:
+        locked.holder_name = _required(data["holder_name"], "holder_name", "The account holder name is required.")
+    if "provider" in data:
+        locked.provider = _required(data["provider"], "provider", "The provider is required.")
+    if "account_number" in data:
+        locked.account_number = _required(
+            data["account_number"],
+            "account_number",
+            "The account number is required.",
+        )
+    if "is_active" in data:
+        locked.is_active = bool(data["is_active"])
+    locked.updated_by = organizer_user
+    locked.full_clean()
+    locked.save()
+    return locked
 
 
 @transaction.atomic

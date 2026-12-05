@@ -28,6 +28,14 @@ class PayoutAccountCreateInputSerializer(serializers.Serializer):
     account_number = serializers.CharField(max_length=64)
 
 
+@extend_schema_serializer(component_name="PayoutAccountUpdateInput")
+class PayoutAccountUpdateInputSerializer(serializers.Serializer):
+    holder_name = serializers.CharField(max_length=255, required=False)
+    provider = serializers.CharField(max_length=255, required=False)
+    account_number = serializers.CharField(max_length=64, required=False)
+    is_active = serializers.BooleanField(required=False)
+
+
 @extend_schema_serializer(component_name="PayoutRequestOutput")
 class PayoutRequestOutputSerializer(serializers.Serializer):
     id = serializers.UUIDField()

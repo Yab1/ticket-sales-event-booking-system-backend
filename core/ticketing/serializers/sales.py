@@ -36,6 +36,8 @@ class BookingOutputSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     reference_id = serializers.CharField()
     event_id = serializers.UUIDField()
+    event_title = serializers.CharField(source="event.title")
+    event_reference_id = serializers.CharField(source="event.reference_id")
     channel = serializers.CharField()
     status = serializers.CharField()
     buyer_name = serializers.CharField()
@@ -44,6 +46,7 @@ class BookingOutputSerializer(serializers.Serializer):
     platform_fee = MinorAmountField(source="platform_fee_minor")
     fee_rate_bps = serializers.IntegerField()
     expires_at = serializers.DateTimeField(allow_null=True)
+    created_at = serializers.DateTimeField()
     items = BookingItemOutputSerializer(many=True)
     payment = serializers.SerializerMethodField()
 
@@ -57,6 +60,8 @@ class BookingOutputSerializer(serializers.Serializer):
 class BookingListQuerySerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=Booking.Status.choices, required=False)
     event_id = serializers.UUIDField(required=False)
+    q = serializers.CharField(required=False, allow_blank=True)
+    scope = serializers.ChoiceField(required=False, choices=["mine", "hosted"])
     order_by = serializers.ChoiceField(required=False, choices=["created_at", "-created_at"])
     limit = serializers.IntegerField(required=False, min_value=1, max_value=100)
     offset = serializers.IntegerField(required=False, min_value=0)

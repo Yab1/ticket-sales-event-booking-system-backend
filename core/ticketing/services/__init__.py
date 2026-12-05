@@ -13,6 +13,7 @@ from core.ticketing.services.payment import payment_create, payment_simulate
 from core.ticketing.services.payout import (
     balance_for_organizer,
     payout_account_create,
+    payout_account_update,
     payout_request_approve,
     payout_request_create,
     payout_request_reject,
@@ -42,6 +43,7 @@ __all__ = [
     "payment_create",
     "payment_simulate",
     "payout_account_create",
+    "payout_account_update",
     "payout_request_approve",
     "payout_request_create",
     "payout_request_reject",

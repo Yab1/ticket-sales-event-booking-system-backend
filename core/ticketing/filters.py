@@ -1,4 +1,5 @@
 import django_filters
+from django.db import models
 
 from core.ticketing.models import Booking, Event, Organizer, PayoutRequest, Ticket
 
@@ -19,11 +20,22 @@ class EventFilter(django_filters.FilterSet):
 class BookingFilter(django_filters.FilterSet):
     status = django_filters.ChoiceFilter(choices=Booking.Status.choices)
     event_id = django_filters.UUIDFilter(field_name="event_id")
+    q = django_filters.CharFilter(method="filter_q")
     order_by = django_filters.OrderingFilter(fields=[("created_at", "created_at")])
 
     class Meta:
         model = Booking
         fields = []
+
+    def filter_q(self, queryset, name, value):
+        text = (value or "").strip()
+        if not text:
+            return queryset
+        return queryset.filter(
+            models.Q(reference_id__icontains=text)
+            | models.Q(buyer_name__icontains=text)
+            | models.Q(buyer_phone__icontains=text)
+        )
 
 
 class TicketFilter(django_filters.FilterSet):
