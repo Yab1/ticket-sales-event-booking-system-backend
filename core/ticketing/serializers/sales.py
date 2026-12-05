@@ -122,6 +122,9 @@ class TicketCheckInInputSerializer(serializers.Serializer):
 class TicketCheckInOutputSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     ticket_id = serializers.UUIDField()
+    ticket_reference_id = serializers.CharField(source="ticket.reference_id")
     event_id = serializers.UUIDField()
+    event_reference_id = serializers.CharField(source="event.reference_id")
+    event_title = serializers.CharField(source="event.title")
     scanner_account_id = serializers.UUIDField()
     checked_in_at = serializers.DateTimeField()

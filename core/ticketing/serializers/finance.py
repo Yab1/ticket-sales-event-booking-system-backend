@@ -33,6 +33,8 @@ class PayoutRequestOutputSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     reference_id = serializers.CharField()
     organizer_id = serializers.UUIDField()
+    organizer_name = serializers.CharField(source="organizer.name")
+    organizer_reference_id = serializers.CharField(source="organizer.reference_id")
     payout_account_id = serializers.UUIDField()
     amount = MinorAmountField(source="amount_minor", min_minor=1)
     status = serializers.CharField()
