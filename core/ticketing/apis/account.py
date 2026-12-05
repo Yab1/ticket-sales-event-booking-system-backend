@@ -64,6 +64,7 @@ class PosAccountCreateApi(AuthorizedAPIView):
             email=data["email"],
             password=data["password"],
             phone_number=data.get("phone_number"),
+            organizer_id=data.get("organizer_id"),
         )
         bust_ticketing_cache()
         return Response(self.OutputSerializer(account).data, status=status.HTTP_201_CREATED)
@@ -158,6 +159,7 @@ class ScannerAccountCreateApi(AuthorizedAPIView):
             email=data["email"],
             password=data["password"],
             phone_number=data.get("phone_number"),
+            organizer_id=data.get("organizer_id"),
         )
         bust_ticketing_cache()
         return Response(self.OutputSerializer(account).data, status=status.HTTP_201_CREATED)

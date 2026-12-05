@@ -177,6 +177,37 @@ class AccountServiceTests:
         assert account.organizer_id == owner.id
         assert _role_codes(account.user) == {"scanner"}
 
+    def test_admin_creates_pos_and_scanner_for_an_organizer(self):
+        admin = _admin()
+        owner = organizer_register(
+            username="org_admin_staff",
+            email="org_admin_staff@example.com",
+            password=PASSWORD,
+            name="Admin Staff Hall",
+            phone_number=251911110013,
+        )
+        organizer_approve(organizer_id=owner.id, reviewed_by=admin)
+        pos = pos_account_create(
+            organizer_user=admin,
+            organizer_id=owner.id,
+            username="admin_pos",
+            email="admin_pos@example.com",
+            password=PASSWORD,
+        )
+        scanner = scanner_account_create(
+            organizer_user=admin,
+            organizer_id=owner.id,
+            username="admin_scan",
+            email="admin_scan@example.com",
+            password=PASSWORD,
+        )
+        assert pos.organizer_id == owner.id
+        assert scanner.organizer_id == owner.id
+        assert _role_codes(pos.user) == {"pos"}
+        assert _role_codes(scanner.user) == {"scanner"}
+        closed = pos_account_set_active(pos_account_id=pos.id, organizer_user=admin, is_active=False)
+        assert closed.user.is_active is False
+
     def test_organizer_can_rename_the_profile(self):
         profile = organizer_register(
             username="org_name",

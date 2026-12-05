@@ -64,6 +64,8 @@ class StaffAccountOutputSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     user_id = serializers.UUIDField()
     organizer_id = serializers.UUIDField()
+    organizer_name = serializers.CharField(source="organizer.name")
+    organizer_reference_id = serializers.CharField(source="organizer.reference_id")
     username = serializers.CharField(source="user.username")
     email = serializers.EmailField(source="user.email")
     is_active = serializers.BooleanField(source="user.is_active")
@@ -75,6 +77,11 @@ class StaffAccountCreateInputSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True, max_length=PASSWORD_MAX_LENGTH)
     phone_number = serializers.IntegerField(required=False, allow_null=True)
+    organizer_id = serializers.UUIDField(
+        required=False,
+        allow_null=True,
+        help_text="Required when an administrator creates staff for a host.",
+    )
 
 
 @extend_schema_serializer(component_name="StaffAccountActiveInput")

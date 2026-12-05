@@ -90,7 +90,9 @@ def booking_list(*, filters: dict | None, user: User):
 
 
 def pos_sale_list(*, filters: dict | None, user: User):
-    qs = _bookings_for(user).filter(channel=Booking.Channel.POS, pos_account__user=user)
+    qs = _bookings_for(user).filter(channel=Booking.Channel.POS)
+    if not user_has_permission(user=user, action="ticketing:booking:list_all"):
+        qs = qs.filter(pos_account__user=user)
     return BookingFilter(_kept(filters, _BOOKING_KEYS), queryset=qs).qs
 
 
