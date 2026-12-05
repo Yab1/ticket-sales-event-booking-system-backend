@@ -160,4 +160,4 @@ Point `DJANGO_DB_HOST` at that Postgres. Cover images are files under `media/`.
 - Confirmed sales are not refunded or voided per booking (event cancel voids unused tickets only).
 - Online payment is simulated; there is no real payment gateway or email delivery.
 - Password reset depends on mail settings; demo accounts do not require a first-login password change.
-- The React frontend lives in a separate repository and is not started by this Compose file.
+- The React frontend lives in a separate repository. Start it with its own `docker compose up --build` (or `yarn dev`) after this API is up on port 8000.
